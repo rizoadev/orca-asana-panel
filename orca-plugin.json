@@ -1,0 +1,33 @@
+{
+  "$schema": "https://orca.run/schemas/plugin.json",
+  "id": "asana-worker-panel",
+  "name": "Asana Issues Panel",
+  "version": "0.1.0",
+  "manifestVersion": 2,
+  "pluginApi": 1,
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "description": "Right sidebar panel for Asana issues, task details, and comments.",
+  "execution": "trusted-worker",
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ],
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "asana-worker-panel",
+        "title": "Asana Issues",
+        "icon": "blocks",
+        "ui": "components",
+        "entry": "src/panel.tsx"
+      }
+    ]
+  }
+}
